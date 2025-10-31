@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Función helper para verificar autenticación
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Función helper para verificar que el usuario es el dueño
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Reglas para usuarios
+    match /users/{userId} {
+      // Permitir lectura y escritura solo si el usuario es el dueño
+      allow read, write: if isOwner(userId);
+
+      // Subcollection de vehículos
+      match /vehicles/{vehicleId} {
+        // Solo el dueño puede leer y escribir sus vehículos
+        allow read, write: if isOwner(userId);
+
+        // Validación de datos en escritura
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasAll(['marca', 'modelo', 'año', 'precio', 'precioCompra', 'estado'])
+          && request.resource.data.año is int
+          && request.resource.data.precio is number
+          && request.resource.data.precioCompra is number
+          && request.resource.data.estado in ['disponible', 'vendido', 'reservado'];
+
+        allow update: if isOwner(userId)
+          && request.resource.data.año is int
+          && request.resource.data.precio is number
+          && request.resource.data.precioCompra is number
+          && request.resource.data.estado in ['disponible', 'vendido', 'reservado'];
+      }
+
+      // Subcollection de ventas
+      match /sales/{saleId} {
+        // Solo el dueño puede leer y escribir sus ventas
+        allow read, write: if isOwner(userId);
+
+        // Validación de datos en escritura
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasAll(['vehicleId', 'precioVenta', 'precioCompra', 'ganancia', 'margenPorcentaje'])
+          && request.resource.data.precioVenta is number
+          && request.resource.data.precioCompra is number
+          && request.resource.data.ganancia is number
+          && request.resource.data.margenPorcentaje is number;
+      }
+    }
+
+    // Denegar acceso a todo lo demás
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
