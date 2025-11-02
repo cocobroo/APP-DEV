@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "AutoMotiveApp",
-    "slug": "automotiveapp",
+    "name": "AutoTracker.IA",
+    "slug": "autotracker-ia",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "scheme": "automotiveapp",
+    "scheme": "autotracker",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -15,13 +15,13 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.automotiveapp",
+      "bundleIdentifier": "com.autotracker.ia",
       "infoPlist": {
         "UIUserInterfaceStyle": "Dark"
       }
     },
     "android": {
-      "package": "com.automotiveapp",
+      "package": "com.autotracker.ia",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#000000"

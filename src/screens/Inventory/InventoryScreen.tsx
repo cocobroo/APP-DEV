@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useAuthStore } from '../../store/authStore';
-import { FirestoreService } from '../../services/firestore.service';
+import { DatabaseService } from '../../services/database.service';
 import { Vehicle } from '../../types';
 import { Card } from '../../components/ui/Card';
 import { COLORS, TYPOGRAPHY, SPACING, LAYOUT, BORDER_RADIUS } from '../../constants/theme';
@@ -54,7 +54,7 @@ export const InventoryScreen: React.FC = () => {
 
     try {
       setLoading(true);
-      const data = await FirestoreService.getVehicles(user.uid);
+      const data = await DatabaseService.getVehicles(user.uid);
       setVehicles(data);
     } catch (error) {
       console.error('Error al cargar vehículos:', error);

@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useAuthStore } from '../../store/authStore';
-import { FirestoreService } from '../../services/firestore.service';
+import { DatabaseService } from '../../services/database.service';
 import { Metrics, Sale, TimeFilter } from '../../types';
 import { Card } from '../../components/ui/Card';
 import { COLORS, TYPOGRAPHY, SPACING, LAYOUT, BORDER_RADIUS } from '../../constants/theme';
@@ -58,8 +58,8 @@ export const MetricsScreen: React.FC = () => {
       }
 
       const [metricsData, salesData] = await Promise.all([
-        FirestoreService.getMetrics(user.uid, startDate, endDate),
-        FirestoreService.getSales(user.uid, startDate, endDate),
+        DatabaseService.getMetrics(user.uid, startDate, endDate),
+        DatabaseService.getSales(user.uid, startDate, endDate),
       ]);
 
       setMetrics(metricsData);
